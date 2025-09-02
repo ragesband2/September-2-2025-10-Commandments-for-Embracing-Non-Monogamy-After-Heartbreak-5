@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethical Non-Monogamy Commandments</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+            --glow-color: #ff6b6b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: var(--secondary-color);
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .key-mindsets {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .mindset-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .mindset-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            fill: var(--secondary-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 18px 25px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: #f1f8ff;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .commandment-number {
+            font-weight: bold;
+            color: var(--secondary-color);
+            min-width: 40px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .action {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: var(--accent-color);
+        }
+
+        .expanded-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .details-text {
+            font-size: 1.1em;
+        }
+
+        .commandment-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        .color-transition {
+            animation: colorShift 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(1); }
+            33% { filter: hue-rotate(60deg) saturate(1.2); }
+            66% { filter: hue-rotate(120deg) saturate(1.1); }
+            100% { filter: hue-rotate(180deg) saturate(1.3); }
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate ease-in-out;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px var(--glow-color); }
+            100% { box-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color); }
+        }
+
+        .voice-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            margin-left: 10px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .final-thought {
+            font-style: italic;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .expanded-content {
+                grid-template-columns: 1fr;
+            }
+            
+            th, td {
+                padding: 12px 15px;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>10 Commandments for Embracing Non-Monogamy After Heartbreak</h1>
+            <p class="subtitle">Focus: Healing, Autonomy, and Ethical Choices</p>
+        </header>
+
+        <table id="commandmentsTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Commandment</th>
+                    <th>Quote</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr data-commandment="1">
+                    <td class="commandment-number">1</td>
+                    <td><strong>Reject Monogamy, Not People</strong></td>
+                    <td>"I release the pressure to 'settle' for one partner. My worth isn't defined by exclusivity."</td>
+                    <td>Let go of societal expectations. Choose relationships that align with your values, not fear of loneliness.</td>
+                </tr>
+                <tr data-commandment="2">
+                    <td class="commandment-number">2</td>
+                    <td><strong>Prioritize New Beginnings Over Resentment</strong></td>
+                    <td>"Ex-partners who cling or sabotage deserve no space in my future. Focus on those who respect my journey."</td>
+                    <td>Cut ties with anyone blocking your growth. Surround yourself with people who celebrate your evolution.</td>
+                </tr>
+                <tr data-commandment="3">
+                    <td class="commandment-number">3</td>
+                    <td><strong>Burn Bridges with Toxicity, Not Memories</strong></td>
+                    <td>"If an ex or third party causes drama, sever ties. My peace is non-negotiable."</td>
+                    <td>Delete contact, unfollow, and avoid triggers. Protect your mental health fiercely.</td>
+                </tr>
+                <tr data-commandment="4">
+                    <td class="commandment-number">4</td>
+                    <td><strong>Age Is a Number, Not a Deadline</strong></td>
+                    <td>"Moving on isn't about age 30 or any number. It's about readiness to love authentically—whether solo or with many."</td>
+                    <td>Heal at your pace. Rushing replaces one pain with another.</td>
+                </tr>
+                <tr data-commandment="5">
+                    <td class="commandment-number">5</td>
+                    <td><strong>Reconciliation Only If Values Align</strong></td>
+                    <td>"If an ex returns, ask: 'Do they embrace non-monogamy now?' If not, decline. My path isn't theirs to re-enter."</td>
+                    <td>Set a clear boundary: "I'm committed to ethical non-monogamy. If you can't accept that, we can't reconnect."</td>
+                </tr>
+                <tr data-commandment="6">
+                    <td class="commandment-number">6</td>
+                    <td><strong>Concubinage: Single & Safe First</strong></td>
+                    <td>"As a single person, explore connections freely. If attached, honesty with all partners is non-negotiable—no secrets."</td>
+                    <td>Disclose your relationship style upfront. Avoid hidden arrangements that breed jealousy.</td>
+                </tr>
+                <tr data-commandment="7">
+                    <td class="commandment-number">7</td>
+                    <td><strong>Respect Mothers, But Defend Your Boundaries</strong></td>
+                    <td>"My mother's opinion matters, but my life choices are mine. If she invalidates my needs, limit exposure."</td>
+                    <td>Say: "I hear you, Mom, but I'm building a life that feels true to me. I hope you can support that."</td>
+                </tr>
+                <tr data-commandment="8">
+                    <td class="commandment-number">8</td>
+                    <td><strong>Pregnancy = Autonomy, Not Control</strong></td>
+                    <td>"If a partner gets pregnant, their body/choices are theirs. My role is respect, not coercion."</td>
+                    <td>Support their decision (parenting, adoption, abortion) without judgment. Your involvement is optional.</td>
+                </tr>
+                <tr data-commandment="9">
+                    <td class="commandment-number">9</td>
+                    <td><strong>Choose Brains Over Broken Hearts</strong></td>
+                    <td>"Emotional decisions lead to more pain. Prioritize logic: 'Will this add value to my life long-term?'"</td>
+                    <td>Pause before acting. Ask: "Am I running from pain or building something new?"</td>
+                </tr>
+                <tr data-commandment="10">
+                    <td class="commandment-number">10</td>
+                    <td><strong>Non-Monogamy Is Freedom, Not Revenge</strong></td>
+                    <td>"I choose polygamy/concubinage to love expansively—not to 'win' against exes. My joy isn't their loss."</td>
+                    <td>Date with intention: Seek partners who share your values. Avoid using others to heal past wounds.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="key-mindsets">
+            <h2>Key Mindset Shifts</h2>
+            <div class="mindset-item">
+                <svg class="mindset-icon" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                <div>
+                    <strong>From Anger to Agency:</strong> Your rage is valid, but channel it into self-improvement, not destruction.
+                </div>
+            </div>
+            <div class="mindset-item">
+                <svg class="mindset-icon" viewBox="0 0 24 24">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v8z"/>
+                </svg>
+                <div>
+                    <strong>Ethics Over Ego:</strong> Non-monogamy requires radical honesty. Lying to partners (or yourself) perpetuates harm.
+                </div>
+            </div>
+            <div class="mindset-item">
+                <svg class="mindset-icon" viewBox="0 0 24 24">
+                    <path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/>
+                </svg>
+                <div>
+                    <strong>Healing Takes Time:</strong> Moving on isn't linear. Forgive yourself for setbacks. Progress > perfection.
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="final-thought">💡 Final Thought: You're not "broken" for wanting multiple partners. You're human for craving connection. The goal isn't to replace pain with chaos—it's to build a life where YOU hold the power.</p>
+            <p>If this resonates, consider therapy to unpack the roots of your anger. A professional can help you navigate these complex emotions safely. 🌱</p>
+        </footer>
+    </div>
+
+    <!-- Modal -->
+    <div id="commandmentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Commandment details with extended content and image placeholders
+        const commandmentDetails = {
+            1: {
+                title: "Reject Monogamy, Not People",
+                fullQuote: "I release the pressure to 'settle' for one partner. My worth isn't defined by exclusivity.",
+                action: "Let go of societal expectations. Choose relationships that align with your values, not fear of loneliness.",
+                details: "Monogamy is just one relationship model among many. Rejecting it doesn't mean rejecting people—it means rejecting the idea that your value comes from being someone's 'only.' True freedom comes from choosing what works for YOU, not what society dictates.",
+                image: "https://picsum.photos/seed/nonmonogamy1/400/250.jpg"
+            },
+            2: {
+                title: "Prioritize New Beginnings Over Resentment",
+                fullQuote: "Ex-partners who cling or sabotage deserve no space in my future. Focus on those who respect my journey.",
+                action: "Cut ties with anyone blocking your growth. Surround yourself with people who celebrate your evolution.",
+                details: "Holding onto resentment keeps you tied to the past. When someone tries to pull you back into old patterns or drama, recognize it as a sign they don't respect your healing process. Your energy is better spent building connections that uplift you.",
+                image: "https://picsum.photos/seed/newbeginnings2/400/250.jpg"
+            },
+            3: {
+                title: "Burn Bridges with Toxicity, Not Memories",
+                fullQuote: "If an ex or third party causes drama, sever ties. My peace is non-negotiable.",
+                action: "Delete contact, unfollow, and avoid triggers. Protect your mental health fiercely.",
+                details: "Not all bridges need burning—some just need closing. When someone consistently brings toxicity into your life, creating distance isn't weakness; it's self-preservation. Your mental health deserves protection above all else.",
+                image: "https://picsum.photos/seed/burnbridges3/400/250.jpg"
+            },
+            4: {
+                title: "Age Is a Number, Not a Deadline",
+                fullQuote: "Moving on isn't about age 30 or any number. It's about readiness to love authentically—whether solo or with many.",
+                action: "Heal at your pace. Rushing replaces one pain with another.",
+                details: "Society loves putting timelines on healing and relationships. Remember: there's no expiration date on finding happiness. Whether you're 25 or 55, your journey is uniquely yours. Trust your own timeline.",
+                image: "https://picsum.photos/seed/agenotdeadline4/400/250.jpg"
+            },
+            5: {
+                title: "Reconciliation Only If Values Align",
+                fullQuote: "If an ex returns, ask: 'Do they embrace non-monogamy now?' If not, decline. My path isn't theirs to re-enter.",
+                action: "Set a clear boundary: 'I'm committed to ethical non-monogamy. If you can't accept that, we can't reconnect.'",
+                details: "Reconciliation only works if both parties have evolved. If your ex hasn't embraced your chosen path of ethical non-monogamy, attempting reconciliation will likely lead to the same issues resurfacing. Honor your current values.",
+                image: "https://picsum.photos/seed/reconciliation5/400/250.jpg"
+            },
+            6: {
+                title: "Concubinage: Single & Safe First",
+                fullQuote: "As a single person, explore connections freely. If attached, honesty with all partners is non-negotiable—no secrets.",
+                action: "Disclose your relationship style upfront. Avoid hidden arrangements that breed jealousy.",
+                details: "Whether you're single exploring or already in a relationship, transparency is the foundation of ethical non-monogamy. Hidden arrangements always lead to pain and betrayal. Honesty builds trust and allows everyone to make informed choices.",
+                image: "https://picsum.photos/seed/concubinage6/400/250.jpg"
+            },
+            7: {
+                title: "Respect Mothers, But Defend Your Boundaries",
+                fullQuote: "My mother's opinion matters, but my life choices are mine. If she invalidates my needs, limit exposure.",
+                action: "Say: 'I hear you, Mom, but I'm building a life that feels true to me. I hope you can support that.'",
+                details: "Family opinions matter, but ultimately your life is yours to live. When loved ones invalidate your choices, it's okay to set boundaries. You can love them while protecting your autonomy. Their approval shouldn't dictate your happiness.",
+                image: "https://picsum.photos/seed/motherboundaries7/400/250.jpg"
+            },
+            8: {
+                title: "Pregnancy = Autonomy, Not Control",
+                fullQuote: "If a partner gets pregnant, their body/choices are theirs. My role is respect, not coercion.",
+                action: "Support their decision (parenting, adoption, abortion) without judgment. Your involvement is optional.",
+                details: "When pregnancy occurs in a non-monogamous context, remember that bodily autonomy belongs solely to the pregnant person. Your role is to offer support without pressure or judgment. Respect their choices fully, whatever they may be.",
+                image: "https://picsum.photos/seed/pregnancyautonomy8/400/250.jpg"
+            },
+            9: {
+                title: "Choose Brains Over Broken Hearts",
+                fullQuote: "Emotional decisions lead to more pain. Prioritize logic: 'Will this add value to my life long-term?'",
+                action: "Pause before acting. Ask: 'Am I running from pain or building something new?'",
+                details: "Heartbreak makes us vulnerable to making impulsive decisions. Before jumping into anything new, take time to reflect: Are you choosing this because it genuinely adds value, or are you trying to escape the pain of your previous experience?",
+                image: "https://picsum.photos/seed/logicoveremotion9/400/250.jpg"
+            },
+            10: {
+                title: "Non-Monogamy Is Freedom, Not Revenge",
+                fullQuote: "I choose polygamy/concubinage to love expansively—not to 'win' against exes. My joy isn't their loss.",
+                action: "Date with intention: Seek partners who share your values. Avoid using others to heal past wounds.",
+                details: "Choosing non-monogamy as a form of revenge or to prove something to an ex is a recipe for disaster. Authentic non-monogamy comes from a place of genuine desire for expansive love, not from spite or competition. Date intentionally, not reactively.",
+                image: "https://picsum.photos/seed/freedomnotrevenge10/400/250.jpg"
+            }
+        };
+
+        // Get DOM elements
+        const table = document.getElementById('commandmentsTable');
+        const modal = document.getElementById('commandmentModal');
+        const modalContent = document.getElementById('modalContent');
+        const closeBtn = document.querySelector('.close');
+
+        // Add click event listeners to table rows
+        table.addEventListener('click', function(e) {
+            const row = e.target.closest('tr');
+            if (!row || !row.dataset.commandment) return;
+
+            const commandmentNum = row.dataset.commandment;
+            const details = commandmentDetails[commandmentNum];
+            
+            if (details) {
+                showModal(details);
+                playVoice(details.title + ". " + details.fullQuote);
+            }
+        });
+
+        // Show modal with expanded content
+        function showModal(details) {
+            modalContent.innerHTML = `
+                <h2>${details.title}</h2>
+                <p class="quote">${details.fullQuote}</p>
+                <p class="action"><strong>Action:</strong> ${details.action}</p>
+                
+                <div class="expanded-content">
+                    <div class="details-text">
+                        <h3>Detailed Explanation</h3>
+                        <p>${details.details}</p>
+                        
+                        <div class="color-transition glow-effect">
+                            <img src="${details.image}" alt="${details.title}" class="commandment-image">
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+            
+            // Trigger image loading and effects after modal opens
+            setTimeout(() => {
+                const img = modalContent.querySelector('.commandment-image');
+                if (img) {
+                    img.style.opacity = '1';
+                }
+            }, 500);
+        }
+
+        // Close modal
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Voice synthesis function
+        function playVoice(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Add voice indicator
+                const voiceIndicator = document.createElement('span');
+                voiceIndicator.className = 'voice-indicator';
+                modalContent.appendChild(voiceIndicator);
+                
+                speechSynthesis.speak(utterance);
+                
+                // Remove voice indicator after speaking
+                utterance.onend = () => {
+                    if (voiceIndicator.parentNode) {
+                        voiceIndicator.parentNode.removeChild(voiceIndicator);
+                    }
+                };
+            } else {
+                console.log("Speech synthesis not supported in this browser");
+            }
+        }
+
+        // Initialize table with hover effects
+        document.querySelectorAll('#commandmentsTable tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', function() {
+                this.classList.add('hover-row');
+            });
+            
+            row.addEventListener('mouseleave',function() {
+                this.classList.remove('hover-row');
+            });
+        });
+    </script>
+</body>
+</html>
